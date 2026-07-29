@@ -1373,27 +1373,26 @@ console.log(req.files);
 
     console.log("POST PRODUCT API HIT");
 console.log(req.body);
+const {
+  name,
+  category,
+  description,
+  price,
+  original_price,
+  discount_type,
+  discount_value,
+  sale_start,
+  sale_end,
+  speed,
+  range_km,
+  battery,
+  warranty,
+  fast_charging_hours,
+  brake_type
+} = req.body;
 
-    const {
-
-        name,
-        category,
-        description,
-        price,
-        original_price,
-        discount_type,
-        discount_value,
-        sale_start,
-        sale_end,
-        speed,
-        range_km,
-        battery,
-        warranty,
-        fast_charging_hours,
-        brake_type,
-    
-
-    } = req.body;
+const saleStartValue = sale_start || null;
+const saleEndValue = sale_end || null;
 
 const image =
 req.files?.image
@@ -1457,8 +1456,8 @@ req.files?.image4
               original_price,
     discount_type,
     discount_value,
-    sale_start,
-    sale_end,
+   saleStartValue,
+saleEndValue,
             speed,
             range_km,
             battery,
@@ -1594,24 +1593,26 @@ db.query(
         }
 
         const oldProduct = result[0];
-
-        const {
-    name,
-    category,
-    description,
-    price,
-    original_price,
-    discount_type,
-    discount_value,
-    sale_start,
-    sale_end,
-    speed,
-    range_km,
-    battery,
-    warranty,
-    fast_charging_hours,
-    brake_type
+const {
+  name,
+  category,
+  description,
+  price,
+  original_price,
+  discount_type,
+  discount_value,
+  sale_start,
+  sale_end,
+  speed,
+  range_km,
+  battery,
+  warranty,
+  fast_charging_hours,
+  brake_type
 } = req.body;
+
+const saleStartValue = sale_start || null;
+const saleEndValue = sale_end || null;
 
 const image =
 req.files?.image
@@ -1668,8 +1669,8 @@ db.query(
        original_price,
        discount_type,
         discount_value,
-         sale_start,
-        sale_end,
+        saleStartValue,
+saleEndValue,
         speed,
         range_km,
         battery,
