@@ -488,7 +488,7 @@ select:focus-visible{
 
 .hero-image-card{
     width:100%;
-    max-width:600px;
+    max-width:750px;
     border-radius:var(--r-xl);
     overflow:hidden;
     background:#fff;
@@ -499,7 +499,9 @@ select:focus-visible{
 
 .hero-image-card img{
     height:520px;
+     width:630px;
     object-fit:cover;
+    
 }
 
 @keyframes float{
