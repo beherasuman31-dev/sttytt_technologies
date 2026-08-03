@@ -498,8 +498,8 @@ select:focus-visible{
 }
 
 .hero-image-card img{
-    height:520px;
-     width:630px;
+    height:500px;
+    width:630px;
     object-fit:cover;
     
 }
@@ -1273,7 +1273,8 @@ select:focus-visible{
     }
 
     .hero-image-card img{
-        height:500px;
+        height:400px;
+        width: 100%;
     }
 
     .about-section{
@@ -1536,8 +1537,10 @@ select:focus-visible{
         padding:8px 14px;
     }
 
-    .hero-image-card img{
-        height:400px;
+
+     .hero-image-card img{
+        height:300px;
+        width: 100%;
     }
 
     .section-header h2{
@@ -1604,5 +1607,9 @@ select:focus-visible{
 
     .story-card{
         padding:32px 20px;
+    }
+     .hero-image-card img{
+        height:200px;
+        width: 100%;
     }
 }
