@@ -79,32 +79,24 @@ app.use("/uploads", express.static("public/uploads"));
 
 // ================= MYSQL CONNECTION =================
 
-const mysql = require("mysql2");
-
-const db = mysql.createPool({
+const db = mysql.createConnection({
   host: process.env.MYSQLHOST,
   user: process.env.MYSQLUSER,
   password: process.env.MYSQLPASSWORD,
   database: process.env.MYSQLDATABASE,
-  port: Number(process.env.MYSQLPORT),
-
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0
+  port: process.env.MYSQLPORT
 });
 
-db.getConnection((err, connection) => {
-  if (err) {
-    console.error("MySQL connection error:", err);
-    return;
-  }
+db.connect((err)=>{
 
-  console.log("MySQL Connected");
-  connection.release();
-});
+    if(err){
 
-db.on("error", (err) => {
-  console.error("MySQL Pool Error:", err);
+        console.log(err);
+
+    }else{
+
+        console.log("MySQL Connected");
+    }
 });
 
 
