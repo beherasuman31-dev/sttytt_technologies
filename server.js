@@ -3363,9 +3363,9 @@ range_km
 
 }=req.body;
 
-const image=req.file
-?"/uploads/"+req.file.filename
-:"";
+const image = req.file
+    ? req.file.path
+    : "";
 
 db.query(
 
@@ -3533,7 +3533,7 @@ description,
 motor,
 battery,
 range_km,
-"/uploads/"+req.file.filename,
+req.file.filename,
 req.params.id
 
 ];
