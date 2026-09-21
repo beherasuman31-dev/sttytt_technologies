@@ -78,7 +78,6 @@ app.use("/uploads", express.static("public/uploads"));
 
 
 // ================= MYSQL CONNECTION =================
-const mysql = require("mysql2");
 
 const db = mysql.createPool({
   host: process.env.MYSQLHOST,
