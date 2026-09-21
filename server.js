@@ -11,6 +11,8 @@ const dotenv = require("dotenv");
 const Razorpay = require("razorpay");
 const path = require("path");
 const multer = require("multer");
+const cloudinary = require("cloudinary").v2;
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const PDFDocument = require("pdfkit");
 const QRCode = require("qrcode");
 
@@ -37,29 +39,23 @@ const app = express();
 
 // ================= IMAGE UPLOAD =================
 
-const storage = multer.diskStorage({
 
-    destination: (req, file, cb) => {
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+});
 
-        cb(null, "public/uploads/");
-    },
-
-    filename: (req, file, cb) => {
-
-        cb(
-
-            null,
-
-            Date.now() + "-" + file.originalname
-        );
+const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+        folder: "sttytt/products",
+        allowed_formats: ["jpg", "jpeg", "png", "webp"]
     }
-
 });
 
 const upload = multer({
-
-    storage
-
+    storage: storage
 });
 // ================= EMAIL =================
 
@@ -98,33 +94,6 @@ db.getConnection((err, connection) => {
     connection.release();
   }
 });
-
-
-
-
-
-
-
-
-// const db = mysql.createConnection({
-//   host: process.env.MYSQLHOST,
-//   user: process.env.MYSQLUSER,
-//   password: process.env.MYSQLPASSWORD,
-//   database: process.env.MYSQLDATABASE,
-//   port: process.env.MYSQLPORT
-// });
-
-// db.connect((err)=>{
-
-//     if(err){
-
-//         console.log(err);
-
-//     }else{
-
-//         console.log("MySQL Connected");
-//     }
-// });
 
 
 // ================= JWT SECRET =================
@@ -1422,24 +1391,24 @@ const saleStartValue = sale_start || null;
 const saleEndValue = sale_end || null;
 
 const image =
-req.files?.image
-? "/uploads/" + req.files.image[0].filename
-: "";
+    req.files?.image
+    ? req.files.image[0].path
+    : "";
 
 const image2 =
-req.files?.image2
-? "/uploads/" + req.files.image2[0].filename
-: "";
+    req.files?.image2
+    ? req.files.image2[0].path
+    : "";
 
 const image3 =
-req.files?.image3
-? "/uploads/" + req.files.image3[0].filename
-: "";
+    req.files?.image3
+    ? req.files.image3[0].path
+    : "";
 
 const image4 =
-req.files?.image4
-? "/uploads/" + req.files.image4[0].filename
-: "";
+    req.files?.image4
+    ? req.files.image4[0].path
+    : "";
 
     const sql = `
 
@@ -1642,24 +1611,24 @@ const saleStartValue = sale_start || null;
 const saleEndValue = sale_end || null;
 
 const image =
-req.files?.image
-? "/uploads/" + req.files.image[0].filename
-: oldProduct.image;
+    req.files?.image
+    ? req.files.image[0].path
+    : oldProduct.image;
 
 const image2 =
-req.files?.image2
-? "/uploads/" + req.files.image2[0].filename
-: oldProduct.image2;
+    req.files?.image2
+    ? req.files.image2[0].path
+    : oldProduct.image2;
 
 const image3 =
-req.files?.image3
-? "/uploads/" + req.files.image3[0].filename
-: oldProduct.image3;
+    req.files?.image3
+    ? req.files.image3[0].path
+    : oldProduct.image3;
 
 const image4 =
-req.files?.image4
-? "/uploads/" + req.files.image4[0].filename
-: oldProduct.image4;
+    req.files?.image4
+    ? req.files.image4[0].path
+    : oldProduct.image4;
 
     const sql = `
 UPDATE products
