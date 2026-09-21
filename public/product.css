@@ -941,6 +941,27 @@ select:focus-visible{
     .product-extra p{ font-size:13.5px; }
 }
 
+
+@media (max-width: 600px) {
+
+    .discount-badge {
+        font-size: 10px !important;
+        padding: 3px 6px !important;
+        line-height: 1.2;
+        white-space: nowrap;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .product-price {
+        font-size: 14px;
+    }
+
+    .product-price .discount-badge {
+        margin-left: 4px;
+    }
+}
+
 /* ---- Small phones — still 2 columns, ultra-compact ---- */
 @media(max-width:480px){
     .logo img{ width:74px; height:38px; }
