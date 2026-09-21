@@ -1630,6 +1630,9 @@ const image4 =
     ? req.files.image4[0].path
     : oldProduct.image4;
 
+    console.log("FILES RECEIVED =>", req.files);
+console.log("IMAGE URL =>", req.files?.image?.[0]?.path);
+
     const sql = `
 UPDATE products
 SET
