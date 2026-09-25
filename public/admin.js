@@ -201,6 +201,16 @@ if (image4) {
     formData.append("image4", image4);
 }
 
+const image5 = document.getElementById("image5").files[0];
+if (image5) {
+    formData.append("image5", image5);
+}
+
+const image6 = document.getElementById("image6").files[0];
+if (image6) {
+    formData.append("image6", image6);
+}
+
    const url = editingProductId
     ? `/api/products/${editingProductId}`
     : "/api/products";

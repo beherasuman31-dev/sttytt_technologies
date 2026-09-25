@@ -1359,7 +1359,9 @@ upload.fields([
     { name: "image", maxCount: 1 },
     { name: "image2", maxCount: 1 },
     { name: "image3", maxCount: 1 },
-    { name: "image4", maxCount: 1 }
+    { name: "image4", maxCount: 1 },
+    { name: "image5", maxCount: 1 },
+    { name: "image6", maxCount: 1 }
 ]),
 
 (req, res) => {
@@ -1410,6 +1412,16 @@ const image4 =
     ? req.files.image4[0].path
     : "";
 
+    const image5 =
+    req.files?.image5
+    ? req.files.image5[0].path
+    : "";
+
+const image6 =
+    req.files?.image6
+    ? req.files.image6[0].path
+    : "";
+
     const sql = `
 
     INSERT INTO products
@@ -1433,10 +1445,12 @@ const image4 =
         image,
         image2,
         image3,
-        image4
+        image4,
+        image5,
+        image6,
     )
 
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 
     `;
 
@@ -1462,8 +1476,11 @@ saleEndValue,
             brake_type,
             image,
             image2,
-             image3,
-             image4
+            image3,
+            image4,
+             image5,
+            image6
+
         ],
 
         (err,result)=>{
@@ -1563,7 +1580,9 @@ upload.fields([
     {name:"image",maxCount:1},
     {name:"image2",maxCount:1},
     {name:"image3",maxCount:1},
-    {name:"image4",maxCount:1}
+    {name:"image4",maxCount:1},
+    {name:"image5",maxCount:1},
+    {name:"image6",maxCount:1},
 ]),
 (req,res)=>{
 
@@ -1630,6 +1649,16 @@ const image4 =
     ? req.files.image4[0].path
     : oldProduct.image4;
 
+    const image5 =
+    req.files?.image5
+    ? req.files.image5[0].path
+    : oldProduct.image5;
+
+    const image6 =
+    req.files?.image6
+    ? req.files.image6[0].path
+    : oldProduct.image6;
+
     console.log("FILES RECEIVED =>", req.files);
 console.log("IMAGE URL =>", req.files?.image?.[0]?.path);
 
@@ -1654,7 +1683,9 @@ brake_type=?,
 image=?,
 image2=?,
 image3=?,
-image4=?
+image4=?,
+image5=?,
+image6=?
 WHERE id=?
 `;
 
@@ -1680,6 +1711,8 @@ saleEndValue,
         image2,
         image3,
         image4,
+        image5,
+        image6,
         id
     ],
     (err, result) => {

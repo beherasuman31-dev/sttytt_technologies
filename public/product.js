@@ -382,6 +382,18 @@ function showDetails(id){
     onclick="changeImage('${product.image4}')">
     ` : ""}
 
+     ${product.image5 ? `
+    <img
+    src="${product.image5}"
+    onclick="changeImage('${product.image5}')">
+    ` : ""}
+
+    ${product.image6 ? `
+    <img
+    src="${product.image6}"
+    onclick="changeImage('${product.image6}')">
+    ` : ""}
+
 </div>
         </div>
 
