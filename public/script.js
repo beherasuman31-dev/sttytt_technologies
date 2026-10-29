@@ -295,7 +295,7 @@ async function loadFeaturedProducts(){
 
          products
 .sort((a,b)=> b.id - a.id)
-.slice(0,3)
+.slice(0,6)
 .forEach(product=>{
 
             container.innerHTML += `
